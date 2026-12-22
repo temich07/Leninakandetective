@@ -1,0 +1,14 @@
+import Foundation
+
+struct DetectiveCase: Identifiable {
+    let id: Int
+    let year: String
+    let locationTitle: String
+    let iconName: String
+    let storyContext: String
+    let clueNote: String
+    let question: String
+    let options: [String]
+    let correctIndex: Int
+    let historicalFact: String
+}
