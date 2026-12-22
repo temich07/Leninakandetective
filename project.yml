@@ -1,0 +1,19 @@
+name: LeninakanDetective
+options:
+  bundleIdPrefix: com.leninakan.game
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  LeninakanDetective:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.leninakan.detective
+        INFOPLIST_KEY_CFBundleDisplayName: "Тайны Ленинакана"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.9"
