@@ -1,0 +1,47 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build Archive (Unsigned)
+        run: |
+          xcodebuild -project LeninakanDetective.xcodeproj \
+            -scheme LeninakanDetective \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath $PWD/build/LeninakanDetective.xcarchive \
+            archive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/Payload
+          cp -r build/LeninakanDetective.xcarchive/Products/Applications/LeninakanDetective.app build/Payload/
+          cd build
+          zip -r LeninakanDetective.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LeninakanDetective-IPA
+          path: build/LeninakanDetective.ipa
+
+
